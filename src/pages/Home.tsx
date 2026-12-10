@@ -97,19 +97,19 @@ export function Home() {
               <h4>Cross to Starknet</h4>
               <p>Your SOL becomes USDC and moves to Starknet over Circle's bridge.</p>
             </li>
-            <li>
+            <li className="dark">
               <div className="step-n">3</div>
               <span className="where dark">Privacy pool</span>
               <h4>Go dark</h4>
               <p>The USDC lands in Starknet's privacy pool as a note only you can open.</p>
             </li>
-            <li>
+            <li className="dark">
               <div className="step-n">4</div>
               <span className="where dark">Privacy pool</span>
               <h4>Buy from the curve</h4>
               <p>The pool buys for you. The trade is public, the buyer is not.</p>
             </li>
-            <li>
+            <li className="dark">
               <div className="step-n">5</div>
               <span className="where dark">Your note</span>
               <h4>Hold unseen</h4>
@@ -183,9 +183,6 @@ export function Home() {
                 Ranked by 24h volume. Click a coin to buy it unseen. <ExampleNote />
               </p>
             </div>
-            <Link to="/coins" className="btn btn-line btn-sm">
-              All coins
-            </Link>
           </div>
           <div className="ledger">
             <div style={{ overflowX: 'auto' }}>
@@ -229,6 +226,11 @@ export function Home() {
                 </tbody>
               </table>
             </div>
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 16 }}>
+            <Link to="/coins" className="btn btn-line btn-sm">
+              See all coins
+            </Link>
           </div>
         </div>
       </section>

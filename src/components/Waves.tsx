@@ -67,6 +67,7 @@ export function Waves({ variant = 'hero' }: { variant?: 'hero' | 'band' }) {
       {/* back dune: glowing crest */}
       <path d={`${back} L${W + 40},${H} L-40,${H} Z`} fill={`url(#wv-back-${variant})`} opacity="0.9" filter={`url(#wv-soft-${variant})`} />
       <path d={`${back} L${W + 40},${H} L-40,${H} Z`} fill={`url(#wv-shade-${variant})`} transform="translate(0 26)" />
+      <path d={back} fill="none" stroke="#ffd2c2" strokeOpacity="0.75" strokeWidth="1.2" />
       {ridgesBack.map((d, i) => (
         <path key={'b' + i} d={d} fill="none" stroke="#f6a48f" strokeOpacity={0.32 * (1 - i / 18)} strokeWidth="1" />
       ))}
@@ -74,6 +75,7 @@ export function Waves({ variant = 'hero' }: { variant?: 'hero' | 'band' }) {
       {/* middle dune with satin ridges */}
       <path d={`${mid} L${W + 40},${H} L-40,${H} Z`} fill={`url(#wv-mid-${variant})`} opacity="0.75" filter={`url(#wv-soft-${variant})`} />
       <path d={`${mid} L${W + 40},${H} L-40,${H} Z`} fill={`url(#wv-shade-${variant})`} transform="translate(0 22)" />
+      <path d={mid} fill="none" stroke="#f6a48f" strokeOpacity="0.7" strokeWidth="1.1" />
       {ridges.map((d, i) => (
         <path key={'m' + i} d={d} fill="none" stroke="#ec796b" strokeOpacity={0.4 * (1 - i / 26)} strokeWidth="1" />
       ))}

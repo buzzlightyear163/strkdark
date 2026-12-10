@@ -1705,3 +1705,353 @@ details.faq p {
     transition: none !important;
   }
 }
+
+/* ======================================================================
+   Sharp pass: tighter corners, glass edges, crisper hierarchy.
+   Later rules override the base ones above on purpose.
+   ====================================================================== */
+
+:root {
+  --r-sm: 5px;
+  --r-md: 10px;
+  --glass: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.012));
+  --edge: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --lift: 0 24px 48px -28px rgba(0, 0, 0, 0.75);
+}
+
+body {
+  font-size: 15.5px;
+}
+
+/* header: hairline gradient instead of a flat border */
+.site-header {
+  border-bottom: 0;
+  background: rgba(6, 6, 38, 0.72);
+}
+
+.site-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.06), rgba(236, 121, 107, 0.55) 30%, rgba(138, 90, 158, 0.45) 65%, rgba(255, 255, 255, 0.06));
+}
+
+.site-header .wrap {
+  height: 62px;
+}
+
+.nav a {
+  position: relative;
+  font-size: 14.5px;
+  padding: 8px 12px;
+  background: none !important;
+}
+
+.nav a:hover {
+  color: #fff;
+}
+
+.nav a.active {
+  color: #fff;
+}
+
+.nav a.active::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: -13px;
+  height: 2px;
+  background: var(--coral);
+  border-radius: 2px;
+}
+
+.wordmark {
+  font-size: 19px;
+  gap: 2px;
+}
+
+.wordmark .bar {
+  padding: 1px 3px 0;
+  border-radius: 1px;
+}
+
+/* buttons: squarer, lit from above */
+.btn {
+  border-radius: 8px;
+  letter-spacing: -0.005em;
+}
+
+.btn-black {
+  background: linear-gradient(180deg, #f2907f, #e66a5b);
+  border-color: rgba(0, 0, 0, 0.15);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 22px -10px rgba(236, 121, 107, 0.8);
+  color: #120f3d;
+}
+
+.btn-black:hover {
+  background: linear-gradient(180deg, #f7a091, #ec796b);
+}
+
+.btn-line {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: var(--edge);
+}
+
+.btn-proof {
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.12);
+}
+
+.ca-chip,
+.copy,
+.tab,
+.presets button,
+.search,
+.demo-chip {
+  border-radius: 7px;
+}
+
+.tab.on {
+  box-shadow: 0 6px 18px -10px rgba(255, 255, 255, 0.6);
+}
+
+/* surfaces: one glass recipe everywhere */
+.panel,
+.ledger,
+.stats,
+.route,
+.split > div:first-child {
+  background: var(--glass), #0a0a3a;
+  border-color: rgba(255, 255, 255, 0.11);
+  box-shadow: var(--edge), var(--lift);
+}
+
+.ledger {
+  background: var(--glass), rgba(10, 10, 56, 0.86);
+}
+
+.modal {
+  background: var(--glass), #0c0c42;
+  border-radius: 12px;
+  box-shadow: var(--edge), 0 40px 90px rgba(0, 0, 0, 0.6);
+}
+
+.input {
+  border-radius: 8px;
+  background: rgba(3, 3, 24, 0.55);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+/* type */
+.display {
+  letter-spacing: -0.034em;
+}
+
+.h1 {
+  line-height: 0.94;
+}
+
+.h2 {
+  font-size: clamp(28px, 3.2vw, 42px);
+}
+
+/* hero facts with hairline separators */
+.hero-facts {
+  gap: 0;
+  border-top-color: rgba(255, 255, 255, 0.14);
+}
+
+.hero-facts > div {
+  padding-right: 28px;
+  margin-right: 28px;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.hero-facts > div:last-child {
+  border-right: 0;
+  margin-right: 0;
+}
+
+.hero-facts b {
+  font-size: 22px;
+  margin-bottom: 2px;
+}
+
+/* section heads: title left, copy right */
+.section {
+  padding: 84px 0;
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: end;
+  gap: 40px;
+  margin-bottom: 36px;
+}
+
+.section-head > div {
+  display: contents;
+}
+
+.section-head p {
+  margin: 0;
+  justify-self: end;
+  max-width: 30em;
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+.section-head > .btn {
+  grid-column: 2;
+  justify-self: end;
+}
+
+/* tape: denser, crisper */
+.tape {
+  font-size: 13.5px;
+}
+
+.tape td {
+  padding: 8px 16px;
+}
+
+.tape th {
+  padding: 9px 16px 8px;
+  font-size: 12px;
+}
+
+.who .redact {
+  width: 84px;
+  height: 10px;
+  border-radius: 1px;
+}
+
+.ledger-head {
+  padding: 14px 16px 12px;
+}
+
+.ledger-foot {
+  padding: 11px 16px;
+}
+
+/* the route: public steps carry a white rule, private steps a coral one */
+.route li {
+  padding: 26px 20px 24px;
+}
+
+.route li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.route li.dark {
+  background: rgba(2, 2, 20, 0.55);
+}
+
+.route li.dark::before {
+  background: linear-gradient(90deg, var(--coral), var(--peach));
+}
+
+.route li.dark + li.dark::before {
+  background: var(--coral);
+}
+
+.route .step-n {
+  font-size: 13px;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.route li.dark .step-n {
+  color: var(--peach);
+}
+
+.route .where {
+  border-radius: 5px;
+}
+
+.split > div {
+  position: relative;
+}
+
+.split > div::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.split > div + div::before {
+  background: var(--coral);
+}
+
+.split {
+  border-color: rgba(255, 255, 255, 0.11);
+}
+
+/* tables */
+.coin-table tr.row td {
+  transition: background 120ms ease;
+}
+
+.coin-table tr.row:hover td:first-child {
+  box-shadow: inset 2px 0 0 var(--coral);
+}
+
+.coin-table th {
+  font-size: 12px;
+}
+
+.curvebar {
+  height: 5px;
+}
+
+/* stats bar */
+.stats b {
+  font-size: 19px;
+}
+
+/* starknet band copy width */
+.starknet-band .lead {
+  max-width: 38em;
+}
+
+@media (max-width: 820px) {
+  .section-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .section-head p,
+  .section-head > .btn {
+    justify-self: start;
+    grid-column: auto;
+  }
+  .hero-facts > div {
+    padding-right: 18px;
+    margin-right: 18px;
+  }
+  .nav a.active::after {
+    display: none;
+  }
+}
+
+.seg {
+  border-radius: 9px;
+}
+
+.seg button {
+  border-radius: 7px;
+}
