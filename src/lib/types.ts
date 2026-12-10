@@ -19,6 +19,7 @@ export interface Coin {
   devPct: number // public dev allocation in % of supply
   devUnlockAt: number // ms
   hue: number // used to draw the coin's avatar
+  art?: string // which drawn image the coin uses when it has no upload
   seed: number
   x?: string
   web?: string

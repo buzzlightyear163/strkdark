@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import type { ReactNode } from 'react'
 import type { FlowProgress, FlowStep } from '../lib/types'
+import { ExampleNote } from './bits'
 
 export function FlowModal({
   title,
@@ -29,6 +30,7 @@ export function FlowModal({
       <div className="modal" onClick={(e) => e.stopPropagation()}>
         <div className="modal-head">
           <h2 className="h3">{title}</h2>
+          <ExampleNote text="Preview: nothing is sent until STRKDARK launches." style={{ display: 'block', marginTop: 6 }} />
         </div>
         <div className="modal-body">
           <ol className="flow">

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { CoinAvatar } from '../components/CoinAvatar'
-import { CurveBar, MeterDot } from '../components/bits'
+import { CurveBar, ExampleNote, MeterDot } from '../components/bits'
 import { Waves } from '../components/Waves'
 import { ago, pct, usd } from '../lib/format'
 import { useCoins, useNow } from '../lib/hooks'
@@ -60,7 +60,9 @@ export function Coins() {
         <Waves variant="band" />
         <div className="wrap">
           <h1 className="display h2">Coins</h1>
-          <p>Every coin on STRKDARK lives on Starknet. Prices, trades and the bundle meter are public. Holders are counted, never named.</p>
+          <p>
+            Every coin on STRKDARK lives on Starknet. Prices, trades and the bundle meter are public. Holders are counted, never named. <ExampleNote />
+          </p>
         </div>
       </section>
       <section className="wrap" style={{ padding: '28px 28px 96px' }}>

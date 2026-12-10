@@ -38,11 +38,6 @@ export function Header() {
           <NavLink to="/docs">How it works</NavLink>
         </nav>
         <div className="header-right">
-          {SITE.demoMode && (
-            <span className="demo-chip" title="The Starknet backend is not connected. Coins and trades are demo data.">
-              Demo<span className="full-label"> data</span>
-            </span>
-          )}
           <button className="ca-chip" onClick={copyCA}>
             <b>{SITE.ticker}</b>
             <span className="muted num">{SITE.tokenCA ? short(SITE.tokenCA, 4, 4) : 'CA at launch'}</span>

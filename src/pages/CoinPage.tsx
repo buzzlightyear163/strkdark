@@ -11,7 +11,7 @@ import { CoinAvatar } from '../components/CoinAvatar'
 import { Chart } from '../components/Chart'
 import { Tape } from '../components/Tape'
 import { FlowModal } from '../components/FlowModal'
-import { CopyAddr, CurveBar, Redacted, meterLabel } from '../components/bits'
+import { CopyAddr, CurveBar, ExampleNote, Redacted, meterLabel } from '../components/bits'
 
 export function CoinPage() {
   const { id } = useParams()
@@ -55,7 +55,9 @@ export function CoinPage() {
         <CoinAvatar coin={coin} size={68} />
         <div>
           <h1>{coin.name}</h1>
-          <div className="tick">${coin.ticker}</div>
+          <div className="tick">
+            ${coin.ticker} <ExampleNote text="Example coin, shown until launch." style={{ marginLeft: 8 }} />
+          </div>
         </div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginLeft: 'auto', alignItems: 'center' }}>
           <span className={'tab' + (graduated ? ' on' : '')} style={{ cursor: 'default' }}>

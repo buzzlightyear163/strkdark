@@ -257,6 +257,14 @@ select {
   font-weight: 750;
 }
 
+.example-note {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--muted);
+  font-style: italic;
+}
+
 .demo-chip {
   font-size: 12px;
   font-weight: 600;
@@ -1626,7 +1634,15 @@ details.faq p {
   .header-right {
     gap: 8px;
   }
-  .demo-chip {
+  .example-note {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.demo-chip {
     padding: 3px 8px;
     font-size: 11px;
   }

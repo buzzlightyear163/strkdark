@@ -5,7 +5,7 @@ import { ago, num, usd } from '../lib/format'
 import { useNow, useTape } from '../lib/hooks'
 import type { Coin } from '../lib/types'
 import { CoinAvatar } from './CoinAvatar'
-import { Redacted } from './bits'
+import { ExampleNote, Redacted } from './bits'
 
 // The public tape. Every column is on chain and visible to anyone, except
 // who made the trade: that is the privacy pool, shown as a redaction bar.
@@ -75,7 +75,9 @@ export function Tape({ coinId, limit = 12, title, showCoin = true }: { coinId?: 
           </tbody>
         </table>
       </div>
-      <div className="ledger-foot">Amounts, prices and times are public. Who traded stays inside Starknet's privacy pool.</div>
+      <div className="ledger-foot">
+        Amounts, prices and times are public. Who traded stays inside Starknet's privacy pool. <ExampleNote />
+      </div>
     </div>
   )
 }

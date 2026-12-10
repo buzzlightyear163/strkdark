@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { short } from '../lib/format'
+import { SITE } from '../config'
 
 /* toast */
 const ToastCtx = createContext<(msg: string) => void>(() => {})
@@ -70,5 +71,15 @@ export function CopyAddr({ value, label, a = 6, b = 4 }: { value: string; label?
       {label ? label + ' ' : ''}
       {short(value, a, b)}
     </button>
+  )
+}
+
+// Shown next to coin lists while the site runs on example data.
+export function ExampleNote({ text = 'Example coins, shown until launch.', style }: { text?: string; style?: CSSProperties }) {
+  if (!SITE.demoMode) return null
+  return (
+    <span className="example-note" style={style}>
+      {text}
+    </span>
   )
 }

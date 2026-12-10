@@ -27,23 +27,23 @@ export function starkAddress(r: () => number) {
   return '0x0' + hex(r, 63)
 }
 
-const SEEDS: Array<[string, string, string]> = [
-  ['Felt', 'FELT', 'Every number on Starknet is a felt. This one is yours.'],
-  ['Cairo Cat', 'CCAT', 'Writes Cairo, sleeps on the prover.'],
-  ['Nonce', 'NONCE', 'Goes up by one. Never goes back.'],
-  ['Prover Pete', 'PETE', 'Proves everything. Explains nothing.'],
-  ['Eight Users', 'EIGHT', 'They said Starknet had eight users. We are the eight.'],
-  ['Blake Frog', 'BLAKE', 'Hashed with BLAKE2s. Quantum frogs only.'],
-  ['Vault Goblin', 'GOBLIN', 'Lives in the vault chain. Will not come out.'],
-  ['Q-Day Dog', 'QDOG', 'Barks at elliptic curves.'],
-  ['Dark Note', 'NOTE', 'An encrypted note with a coin attached.'],
-  ['Calldata', 'CALL', 'Pure calldata. No context.'],
-  ['Watchtower', 'WATCH', 'Sees the attack. Delays the transfer.'],
-  ['Stwo', 'STWO', 'Named after the prover. Fast on purpose.'],
-  ['Paymaster', 'PAYM', 'Pays your gas, keeps your secrets.'],
-  ['Pool Duck', 'PDUCK', 'Floats in the privacy pool.'],
-  ['Sequencer Sam', 'SAM', 'Orders your trades. Not your life.'],
-  ['Shadow', 'SHDW', 'One shadow account per dApp. One coin per shadow.'],
+const SEEDS: Array<[string, string, string, string]> = [
+  ['Felt', 'FELT', 'Every number on Starknet is a felt. This one is yours.', 'felt'],
+  ['Cairo', 'CAIRO', 'Named after the language every Starknet contract speaks.', 'pyramid'],
+  ['Nonce', 'NONCE', 'Goes up by one. Never goes back.', 'stack'],
+  ['Prover', 'PROVE', 'Proves everything. Explains nothing.', 'prism'],
+  ['Eight Users', 'EIGHT', 'They said Starknet had eight users. We are the eight.', 'eight'],
+  ['Blake', 'BLAKE', 'Hashed with BLAKE2s. Built for the quantum years.', 'crystal'],
+  ['Vault', 'VAULT', 'Lives on the vault chain. Does not come out.', 'vault'],
+  ['Q-Day', 'QDAY', 'The day elliptic curves stop working. Be early.', 'eclipse'],
+  ['Dark Note', 'NOTE', 'An encrypted note with a coin attached.', 'card'],
+  ['Calldata', 'CALL', 'Pure calldata. No context.', 'brackets'],
+  ['Watchtower', 'WATCH', 'Sees the attack. Delays the transfer.', 'eye'],
+  ['Stwo', 'STWO', 'Named after the prover. Fast on purpose.', 'twin'],
+  ['Paymaster', 'PAYM', 'Pays your gas, keeps your secrets.', 'coin'],
+  ['Pool', 'POOL', 'One pool. Every shielded asset. Deep water.', 'drop'],
+  ['Sequencer', 'SEQ', 'Orders every trade on Starknet. Not your life.', 'bars'],
+  ['Shadow', 'SHDW', 'One shadow account per dApp. One coin per shadow.', 'orb'],
 ]
 
 interface CoinState {
@@ -112,7 +112,7 @@ function makeHistory(r: () => number, createdAt: number, targetFrac: number, gra
   return { trades, sold }
 }
 
-function buildCoin(i: number, name: string, ticker: string, description: string): CoinState {
+function buildCoin(i: number, name: string, ticker: string, description: string, art: string): CoinState {
   const seed = 1000 + i * 7919
   const r = rng(seed)
   const ageH = 0.4 + Math.pow(r(), 1.6) * 70
@@ -172,6 +172,7 @@ function buildCoin(i: number, name: string, ticker: string, description: string)
     devUnlockAt: createdAt + CURVE.devLockDays * 86_400_000,
     hue: Math.floor(r() * 360),
     seed,
+    art,
     x: 'https://x.com/',
   }
   const st: CoinState = { coin, trades, sold }
@@ -192,8 +193,8 @@ function refreshStats(st: CoinState) {
   c.bundleScore = readBundle(st.trades, c.createdAt).score
 }
 
-SEEDS.forEach(([n, t, d], i) => {
-  const st = buildCoin(i, n, t, d)
+SEEDS.forEach(([n, t, d, a], i) => {
+  const st = buildCoin(i, n, t, d, a)
   state.set(st.coin.id, st)
 })
 

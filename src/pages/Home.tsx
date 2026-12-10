@@ -1,10 +1,10 @@
 import { Link, useNavigate } from 'react-router-dom'
-import { CURVE, FEES, LINKS } from '../config'
+import { CURVE, FEES, LINKS, SITE } from '../config'
 import { usd, pct, ago } from '../lib/format'
 import { useCoins, useNow } from '../lib/hooks'
 import { Tape } from '../components/Tape'
 import { CoinAvatar } from '../components/CoinAvatar'
-import { CurveBar, MeterDot, Redacted } from '../components/bits'
+import { CurveBar, ExampleNote, MeterDot, Redacted } from '../components/bits'
 import { Waves } from '../components/Waves'
 
 export function Home() {
@@ -40,20 +40,37 @@ export function Home() {
                 Browse coins
               </Link>
             </div>
-            <div className="hero-facts">
-              <div>
-                <b>{live.length}</b>
-                coins on the curve
+            {SITE.demoMode ? (
+              <div className="hero-facts">
+                <div>
+                  <b>{FEES.tradePct}%</b>
+                  trading fee, half to the creator
+                </div>
+                <div>
+                  <b>{usd(CURVE.graduationUsd)}</b>
+                  graduates to Ekubo
+                </div>
+                <div>
+                  <b>{CURVE.devLockDays} days</b>
+                  dev buy locked
+                </div>
               </div>
-              <div>
-                <b>{usd(vol)}</b>
-                traded in 24h
+            ) : (
+              <div className="hero-facts">
+                <div>
+                  <b>{live.length}</b>
+                  coins on the curve
+                </div>
+                <div>
+                  <b>{usd(vol)}</b>
+                  traded in 24h
+                </div>
+                <div>
+                  <b className="num">{holders.toLocaleString('en-US')}</b>
+                  private holders
+                </div>
               </div>
-              <div>
-                <b className="num">{holders.toLocaleString('en-US')}</b>
-                private holders
-              </div>
-            </div>
+            )}
           </div>
           <Tape limit={11} />
         </div>
@@ -162,7 +179,9 @@ export function Home() {
           <div className="section-head">
             <div>
               <h2 className="display h2">Trading now</h2>
-              <p>Ranked by 24h volume. Click a coin to buy it unseen.</p>
+              <p>
+                Ranked by 24h volume. Click a coin to buy it unseen. <ExampleNote />
+              </p>
             </div>
             <Link to="/coins" className="btn btn-line btn-sm">
               All coins
