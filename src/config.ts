@@ -5,7 +5,7 @@ export const SITE = {
   ticker: '$STRKDARK',
   tagline: 'Private launches on Starknet.',
   // Solana CA of $STRKDARK (pump.fun). Leave empty until launch.
-  tokenCA: '',
+  tokenCA: 'J91hXsyrzty33xzr4VUcKQYHoruhuCg7RtK6b4j4Jwf1',
   x: 'https://x.com/',
   // When true the whole site runs on the demo backend in src/lib/mock.ts
   // and shows a small "Demo data" marker in the header.
